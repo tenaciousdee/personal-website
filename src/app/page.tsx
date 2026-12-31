@@ -187,13 +187,18 @@ export default function Home() {
           />
 
           <section
-            id="about"
             className="relative px-5 pt-[calc(var(--d)*194)]"
           >
             <Fossil art="fern" size={[498, 514]} at={{ left: 191, top: 385 }} rotate={72.5} speed={0.12} />
             <Fossil art="fern" size={[499, 515]} at={{ right: 186, top: 666 }} rotate={-110.2} speed={0.2} />
 
-            <div className="mx-auto max-w-[932px] rounded-xs border-2 border-white px-5 py-14 text-center text-[21px] leading-[1.25] font-medium sm:px-16 sm:py-[72px] sm:text-[26px]">
+            <div className="relative mx-auto max-w-[932px] rounded-xs border-2 border-white px-5 py-14 text-center text-[21px] leading-[1.25] font-medium sm:px-16 sm:py-[72px] sm:text-[26px] short:py-9 shorter:py-7 shorter:text-[22px]">
+              {/* A screen-tall target, so the About link centres this box, or
+                  shows its top if the box is taller than the screen. */}
+              <span
+                id="about"
+                className="pointer-events-none absolute top-[min(50%-50svh,-16px)] left-0 h-svh"
+              />
               <Heading>Hello!</Heading>
               <p className="mx-auto mt-8 max-w-[460px] text-2xl leading-[1.2] font-bold sm:text-3xl sm:leading-[1.2]">
                 I’m Dennise and I’m a Front-End Developer based in Chicago.
@@ -255,7 +260,7 @@ export default function Home() {
               ))}
             </div>
             <a href={`mailto:${EMAIL}`} className="button mx-auto mt-9">
-              Let’s talk
+              Email me
             </a>
           </section>
         </div>
