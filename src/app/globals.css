@@ -1,26 +1,90 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-sky: #fea4a4;
+  --color-ground: #ef7979;
+  --color-footer: #e06c6d;
+  --font-display: var(--font-cutive-mono), monospace;
+  --font-body: var(--font-zilla-slab), serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/*
+ * The design is a 1200px-wide canvas. These units each stand for one design
+ * pixel, so artwork can use the PSD's own coordinates and still scale.
+ */
+:root {
+  --hero-h: clamp(560px, 100svh, 900px);
+  --u: min(calc(var(--hero-h) / 728), calc(100vw / 600)); /* hero */
+  --d: clamp(0.6px, calc(100vw / 1200), 1.25px); /* underground */
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--color-footer);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-ground);
+  color: #fff;
+  font-family: var(--font-body);
+}
+
+:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+
+/* One cloud tile is 1264 design px wide, so this loops without a jump. */
+@keyframes drift {
+  to {
+    transform: translateX(calc(var(--u) * -1264));
+  }
+}
+
+.clouds {
+  animation: drift 160s linear infinite;
+}
+
+/* Thins the clouds behind the name so the white lettering stands out. */
+.clouds-fade {
+  mask-image: radial-gradient(
+    ellipse calc(var(--t) * 260) calc(var(--t) * 170) at 50% calc(var(--t) * 140),
+    rgb(0 0 0 / 0.2) 50%,
+    #000 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .clouds {
+    animation: none;
+  }
+}
+
+@layer components {
+  .button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 264px;
+    height: 74px;
+    border: 2px solid #fff;
+    border-radius: 2px;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+
+  .button:hover {
+    background: #fff;
+    color: var(--color-footer);
+  }
 }

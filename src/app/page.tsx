@@ -1,69 +1,279 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
+import Logo from "@/components/Logo";
+import ParallaxScroll from "@/components/ParallaxScroll";
+import { Suspense } from "react";
+import { connection } from "next/server";
+
+const u = (px: number) => `calc(var(--u) * ${px})`;
+const d = (px: number) => `calc(var(--d) * ${px})`;
+
+const CACTI = [
+  { name: "middle", x: 509, bottom: 56, width: 181, height: 343, speed: 0.2 },
+  { name: "right", x: 668, bottom: 49, width: 220, height: 431, speed: 0.28 },
+  { name: "left", x: 377, bottom: 37, width: 121, height: 191, speed: 0.12 },
+];
+
+const EMAIL = "dennisepnd@gmail.com";
+
+const CONTACT_LINKS = [
+  { label: "Email", text: EMAIL, href: `mailto:${EMAIL}` },
+  {
+    label: "LinkedIn",
+    text: "dennisesaxton",
+    href: "https://www.linkedin.com/in/dennisesaxton/",
+  },
+  {
+    label: "GitHub",
+    text: "tenaciousdee",
+    href: "https://github.com/tenaciousdee",
+  },
+];
+
+type FossilProps = {
+  art: string;
+  /** Size in design pixels, before rotation. */
+  size: [width: number, height: number];
+  /** Distance of the artwork's centre from the given section edges. */
+  at: { left?: number; right?: number; top?: number; bottom?: number };
+  rotate: number;
+  speed: number;
+};
+
+/** A piece of buried artwork, placed by its centre. */
+function Fossil({ art, size: [width, height], at, rotate, speed }: FossilProps) {
+  const style: CSSProperties = {
+    width: d(width),
+    height: d(height),
+    rotate: `${rotate}deg`,
+  };
+  if (at.left !== undefined) style.left = d(at.left - width / 2);
+  if (at.right !== undefined) style.right = d(at.right - width / 2);
+  if (at.top !== undefined) style.top = d(at.top - height / 2);
+  if (at.bottom !== undefined) style.bottom = d(at.bottom - height / 2);
+
+  return (
+    <Image
+      src={`/art/${art}.svg`}
+      alt=""
+      width={width}
+      height={height}
+      data-speed={speed}
+      className="pointer-events-none absolute -z-10 max-w-none"
+      style={style}
+    />
+  );
+}
+
+function Heading({ children }: { children: string }) {
+  return (
+    <h2 className="mx-auto w-full max-w-[360px] border-b-2 border-white pb-7 text-center font-display text-5xl leading-none uppercase sm:text-6xl">
+      {children}
+    </h2>
+  );
+}
+
+async function CurrentYear() {
+  await connection();
+  return new Date().getFullYear();
+}
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <div id="top" className="overflow-x-clip">
+      <ParallaxScroll />
+
+      <header className="absolute inset-x-0 top-0 z-20 flex items-center justify-between px-5 pt-7 sm:px-10">
+        <a href="#top" aria-label="Back to top">
+          <Logo width={47} height={48} />
+        </a>
+        <nav className="flex gap-5 font-display text-[22px] uppercase [-webkit-text-stroke:0.6px] sm:gap-12 sm:text-[26px]">
+          <a href="#about" className="hover:underline">About</a>
+          <a href="#contact" className="hover:underline">Contact</a>
+        </nav>
+      </header>
+
+      <main>
+        <section className="relative isolate h-(--hero-h) overflow-clip bg-sky [--t:max(var(--u),0.8px)]">
+          <div
+            aria-hidden
+            data-speed="0.5"
+            data-parallax-from="top"
+            className="clouds-fade absolute inset-x-0 opacity-40"
+            style={{ top: `${(81 / 728) * 100}%` }}
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+            <div className="clouds flex">
+              {[0, 1, 2, 3].map((tile) => (
+                <Image
+                  key={tile}
+                  src="/art/clouds.svg"
+                  alt=""
+                  width={1302}
+                  height={396}
+                  loading="eager"
+                  className="max-w-none shrink-0"
+                  style={{
+                    width: u(1302),
+                    height: u(396),
+                    marginLeft: u(tile === 0 ? -129 : -38),
+                  }}
+                />
+              ))}
+            </div>
+          </div>
+
+          <Image
+            src="/art/desert-floor.svg"
+            alt=""
+            width={1206}
+            height={190}
+            loading="eager"
+            className="absolute bottom-0 left-0 w-full"
+            style={{ height: u(190) }}
+          />
+
+          <div
+            data-speed="0.4"
+            data-parallax-from="top"
+            className="absolute inset-x-0 flex flex-col items-center"
+            style={{ top: `${(72 / 728) * 100}%` }}
+          >
+            <Logo
+              style={{ width: "calc(var(--t) * 89)", height: "calc(var(--t) * 91)" }}
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            <h1
+              className="text-center font-display tracking-[0.12em] uppercase"
+              style={{
+                marginTop: "calc(var(--t) * 20)",
+                paddingLeft: "0.12em",
+                fontSize: "calc(var(--t) * 48)",
+                lineHeight: 50 / 48,
+              }}
+            >
+              Dennise
+              <br />
+              Saxton
+            </h1>
+          </div>
+
+          {CACTI.map((cactus) => (
+            <Image
+              key={cactus.name}
+              src={`/art/cactus-${cactus.name}.svg`}
+              alt=""
+              width={cactus.width}
+              height={cactus.height}
+              loading="eager"
+              data-speed={cactus.speed}
+              data-parallax-from="top"
+              className="absolute max-w-none"
+              style={{
+                left: `calc(50% + var(--u) * ${cactus.x - 600})`,
+                bottom: u(cactus.bottom),
+                width: u(cactus.width),
+                height: u(cactus.height),
+              }}
+            />
+          ))}
+        </section>
+
+        <div className="relative isolate overflow-clip bg-ground">
+          <Image
+            src="/art/rocks-small.svg"
+            alt=""
+            width={1200}
+            height={169}
+            className="absolute top-[11px] left-1/2 -z-10 h-auto w-full max-w-none min-w-[800px] -translate-x-1/2"
+          />
+
+          <section
+            id="about"
+            className="relative px-5 pt-[calc(var(--d)*194)]"
           >
-            Documentation
-          </a>
+            <Fossil art="fern" size={[498, 514]} at={{ left: 191, top: 385 }} rotate={72.5} speed={0.12} />
+            <Fossil art="fern" size={[499, 515]} at={{ right: 186, top: 666 }} rotate={-110.2} speed={0.2} />
+
+            <div className="mx-auto max-w-[932px] rounded-xs border-2 border-white px-5 py-14 text-center text-[21px] leading-[1.25] font-medium sm:px-16 sm:py-[72px] sm:text-[26px]">
+              <Heading>Hello!</Heading>
+              <p className="mx-auto mt-8 max-w-[460px] text-2xl leading-[1.2] font-bold sm:text-3xl sm:leading-[1.2]">
+                I’m Dennise and I’m a Front-End Developer based in Chicago.
+              </p>
+              <p className="mx-auto mt-7 max-w-[740px]">
+                I love the moment a design comes to life in a browser, and
+                solving the puzzles it takes to get there. I’ve done that on
+                everything from{" "}
+                <strong>various e-commerce storefronts and platforms to React, Vue and Angular apps</strong>,
+                so I’m comfortable picking up whatever tools a team uses. That
+                includes <strong>AI tools like Claude Code, ChatGPT and GitHub Copilot</strong>, which I use
+                to explore ideas and build faster.
+              </p>
+              <p className="mx-auto mt-7 max-w-[740px]">
+                Away from the keyboard, I’m usually hiking with a camera,
+                reading a good book or watching a movie.
+              </p>
+              <a href="#contact" className="button mx-auto mt-8">Let’s talk</a>
+            </div>
+          </section>
+
+          <div data-speed="0.06" className="relative -z-10 mt-[84px]">
+            <Image
+              src="/art/rocks-big.svg"
+              alt=""
+              width={1200}
+              height={306}
+              className="relative left-1/2 h-auto w-full max-w-none min-w-[800px] -translate-x-1/2"
+            />
+          </div>
+
+          <section
+            id="contact"
+            className="relative px-5 pt-16 pb-21"
+          >
+            <Fossil art="fern" size={[508, 525]} at={{ right: 72, top: 159 }} rotate={-49.5} speed={0.2} />
+            <Fossil art="fern" size={[508, 525]} at={{ left: 67, top: 374 }} rotate={160.5} speed={0.14} />
+            <Fossil art="rex" size={[816, 611]} at={{ left: 397, bottom: 140 }} rotate={-30} speed={0.08} />
+            <div className="absolute left-1/2 -z-10 -ml-[calc(var(--d)*600)]">
+              <Fossil art="dino" size={[1077, 447]} at={{ left: 534, top: 207 }} rotate={15} speed={0.16} />
+            </div>
+            <Fossil art="fossil" size={[357, 356]} at={{ right: 219, bottom: 275 }} rotate={-60} speed={0.24} />
+
+            <Heading>Contact</Heading>
+            {/* The fossils are placed around this height, so keep it fixed. */}
+            <div className="mx-auto mt-9 flex h-[536px] max-w-[554px] flex-col items-center justify-evenly text-center text-2xl font-medium sm:text-3xl">
+              <p className="leading-[1.3] text-balance">
+                Want to get in touch? I’d love to hear from you.
+              </p>
+              {CONTACT_LINKS.map(({ label, text, href }) => (
+                <a key={href} href={href} className="group">
+                  <span className="block font-display text-xl uppercase [-webkit-text-stroke:0.6px] sm:text-2xl">
+                    {label}
+                  </span>
+                  <span className="mt-1 block font-bold underline decoration-2 underline-offset-8 group-hover:decoration-4">
+                    {text}
+                  </span>
+                </a>
+              ))}
+            </div>
+            <a href={`mailto:${EMAIL}`} className="button mx-auto mt-9">
+              Let’s talk
+            </a>
+          </section>
         </div>
       </main>
+
+      <footer className="flex min-h-[102px] items-center justify-between gap-4 bg-footer px-5 sm:px-10">
+        <a href="#top" aria-label="Back to top">
+          <Logo width={47} height={48} />
+        </a>
+        <p className="text-center text-sm uppercase sm:text-lg">
+          ©<Suspense fallback={null}><CurrentYear /></Suspense> Dennise Saxton all rights reserved.
+        </p>
+        <a href="#top" aria-label="Back to top" className="flex size-12 items-center justify-end">
+          <svg viewBox="0 0 28 20" width="28" height="20" fill="#ef8f8f" aria-hidden>
+            <path d="M0 20 14 0l14 20h-7l-7-10-7 10Z" />
+          </svg>
+        </a>
+      </footer>
     </div>
   );
 }
