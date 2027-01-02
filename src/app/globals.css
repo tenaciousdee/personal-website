@@ -4,6 +4,9 @@
 @custom-variant short (@media (min-width: 40rem) and (max-height: 850px));
 @custom-variant shorter (@media (min-width: 40rem) and (max-height: 740px));
 
+/* Set by ParallaxScroll once the page has moved away from the top. */
+@custom-variant scrolled (html[data-scrolled] &);
+
 @theme inline {
   --color-sky: #fea4a4;
   --color-ground: #ef7979;
@@ -17,6 +20,7 @@
  * pixel, so artwork can use the PSD's own coordinates and still scale.
  */
 :root {
+  --header-h: 54px; /* fixed header, once scrolled */
   --hero-h: clamp(560px, 100svh, 900px);
   --u: min(calc(var(--hero-h) / 728), calc(100vw / 600)); /* hero */
   --d: clamp(0.6px, calc(100vw / 1200), 1.25px); /* underground */
@@ -63,12 +67,27 @@ body {
   );
 }
 
+/* A light breeze. Uses `rotate`, which leaves `translate` free for parallax. */
+@keyframes sway {
+  from {
+    rotate: calc(var(--sway) * -1);
+  }
+  to {
+    rotate: var(--sway);
+  }
+}
+
+.cactus {
+  animation: sway ease-in-out infinite alternate;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  .clouds {
+  .clouds,
+  .cactus {
     animation: none;
   }
 }

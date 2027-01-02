@@ -8,10 +8,12 @@ import { connection } from "next/server";
 const u = (px: number) => `calc(var(--u) * ${px})`;
 const d = (px: number) => `calc(var(--d) * ${px})`;
 
+// `sway` is degrees each way, seconds per sway, and where the base sits across
+// the artwork, so each cactus pivots from its roots.
 const CACTI = [
-  { name: "middle", x: 509, bottom: 56, width: 181, height: 343, speed: 0.2 },
-  { name: "right", x: 668, bottom: 49, width: 220, height: 431, speed: 0.28 },
-  { name: "left", x: 377, bottom: 37, width: 121, height: 191, speed: 0.12 },
+  { name: "middle", x: 509, bottom: 56, width: 181, height: 343, speed: 0.2, sway: ["0.9deg", "7s", "43%"] },
+  { name: "right", x: 668, bottom: 49, width: 220, height: 431, speed: 0.28, sway: ["1.1deg", "9s", "58%"] },
+  { name: "left", x: 377, bottom: 37, width: 121, height: 191, speed: 0.12, sway: ["0.5deg", "6s", "50%"] },
 ];
 
 const EMAIL = "dennisepnd@gmail.com";
@@ -83,9 +85,13 @@ export default function Home() {
     <div id="top" className="overflow-x-clip">
       <ParallaxScroll />
 
-      <header className="absolute inset-x-0 top-0 z-20 flex items-center justify-between px-5 pt-7 sm:px-10">
+      <header className="fixed inset-x-0 top-0 z-20 flex h-[104px] items-center justify-between px-5 transition-[height,background-color] duration-300 scrolled:h-(--header-h) max-sm:scrolled:bg-sky/25 max-sm:scrolled:backdrop-blur-md sm:px-10">
         <a href="#top" aria-label="Back to top">
-          <Logo width={47} height={48} />
+          <Logo
+            width={47}
+            height={48}
+            className="origin-left transition-transform duration-300 scrolled:scale-75"
+          />
         </a>
         <nav className="flex gap-5 font-display text-[22px] uppercase [-webkit-text-stroke:0.6px] sm:gap-12 sm:text-[26px]">
           <a href="#about" className="hover:underline">About</a>
@@ -135,7 +141,7 @@ export default function Home() {
           <div
             data-speed="0.4"
             data-parallax-from="top"
-            className="absolute inset-x-0 flex flex-col items-center"
+            className="absolute inset-x-0 flex flex-col items-center transition-opacity duration-300 scrolled:opacity-0"
             style={{ top: `${(72 / 728) * 100}%` }}
           >
             <Logo
@@ -166,13 +172,16 @@ export default function Home() {
               loading="eager"
               data-speed={cactus.speed}
               data-parallax-from="top"
-              className="absolute max-w-none"
+              className="cactus absolute max-w-none"
               style={{
+                "--sway": cactus.sway[0],
+                animationDuration: cactus.sway[1],
+                transformOrigin: `${cactus.sway[2]} 100%`,
                 left: `calc(50% + var(--u) * ${cactus.x - 600})`,
                 bottom: u(cactus.bottom),
                 width: u(cactus.width),
                 height: u(cactus.height),
-              }}
+              } as CSSProperties}
             />
           ))}
         </section>
@@ -192,12 +201,12 @@ export default function Home() {
             <Fossil art="fern" size={[498, 514]} at={{ left: 191, top: 385 }} rotate={72.5} speed={0.12} />
             <Fossil art="fern" size={[499, 515]} at={{ right: 186, top: 666 }} rotate={-110.2} speed={0.2} />
 
-            <div className="relative mx-auto max-w-[932px] rounded-xs border-2 border-white px-5 py-14 text-center text-[21px] leading-[1.25] font-medium sm:px-16 sm:py-[72px] sm:text-[26px] short:py-9 shorter:py-7 shorter:text-[22px]">
+            <div className="relative mx-auto max-w-[932px] rounded-xs border-2 border-white px-5 py-14 text-center text-[21px] leading-[1.25] font-medium sm:px-16 sm:py-[72px] sm:text-[26px] short:py-7 shorter:py-4 shorter:text-[20px]">
               {/* A screen-tall target, so the About link centres this box, or
                   shows its top if the box is taller than the screen. */}
               <span
                 id="about"
-                className="pointer-events-none absolute top-[min(50%-50svh,-16px)] left-0 h-svh"
+                className="pointer-events-none absolute top-[min(50%-50svh-var(--header-h)/2,-16px-var(--header-h))] left-0 h-svh"
               />
               <Heading>Hello!</Heading>
               <p className="mx-auto mt-8 max-w-[460px] text-2xl leading-[1.2] font-bold sm:text-3xl sm:leading-[1.2]">

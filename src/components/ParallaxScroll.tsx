@@ -2,12 +2,17 @@
 
 import { useEffect } from "react";
 
+/** How far to scroll, in pixels, before the header becomes a solid bar. */
+const SCROLLED_AFTER = 40;
+
 /**
  * Moves every element that has a `data-speed` attribute as the page scrolls.
  * 0 scrolls normally; higher values lag further behind, so they look further away.
  *
  * Elements rest in their designed position when they are centred on screen, or,
  * with `data-parallax-from="top"`, when the page is scrolled to the top.
+ *
+ * Also marks <html> with `data-scrolled` for the `scrolled:` styles.
  */
 export default function ParallaxScroll() {
   useEffect(() => {
@@ -18,6 +23,10 @@ export default function ParallaxScroll() {
 
     const render = () => {
       frame = 0;
+      document.documentElement.toggleAttribute(
+        "data-scrolled",
+        window.scrollY > SCROLLED_AFTER,
+      );
       for (const { el, speed, origin } of layers) {
         el.style.translate = `0 ${((window.scrollY - origin) * speed).toFixed(1)}px`;
       }
