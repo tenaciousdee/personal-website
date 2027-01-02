@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 /* Laptop-height windows, where the bio box needs to be more compact to fit. */
-@custom-variant short (@media (min-width: 40rem) and (max-height: 850px));
-@custom-variant shorter (@media (min-width: 40rem) and (max-height: 740px));
+@custom-variant short (@media (min-width: 40rem) and (max-height: 920px));
+@custom-variant shorter (@media (min-width: 40rem) and (max-height: 760px));
 
 /* Set by ParallaxScroll once the page has moved away from the top. */
 @custom-variant scrolled (html[data-scrolled] &);

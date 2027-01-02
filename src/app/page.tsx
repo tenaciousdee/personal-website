@@ -199,9 +199,9 @@ export default function Home() {
             className="relative px-5 pt-[calc(var(--d)*194)]"
           >
             <Fossil art="fern" size={[498, 514]} at={{ left: 191, top: 385 }} rotate={72.5} speed={0.12} />
-            <Fossil art="fern" size={[499, 515]} at={{ right: 186, top: 666 }} rotate={-110.2} speed={0.2} />
+            <Fossil art="fern" size={[499, 515]} at={{ right: 186, bottom: 193 }} rotate={-110.2} speed={0.2} />
 
-            <div className="relative mx-auto max-w-[932px] rounded-xs border-2 border-white px-5 py-14 text-center text-[21px] leading-[1.25] font-medium sm:px-16 sm:py-[72px] sm:text-[26px] short:py-7 shorter:py-4 shorter:text-[20px]">
+            <div className="relative mx-auto max-w-[932px] rounded-xs border-2 border-white px-5 py-14 text-center text-[21px] leading-[1.25] font-medium sm:px-16 sm:py-[72px] sm:text-[26px] short:py-7 short:text-[24px] shorter:py-4 shorter:text-[20px]">
               {/* A screen-tall target, so the About link centres this box, or
                   shows its top if the box is taller than the screen. */}
               <span
@@ -212,16 +212,16 @@ export default function Home() {
               <p className="mx-auto mt-8 max-w-[460px] text-2xl leading-[1.2] font-bold sm:text-3xl sm:leading-[1.2]">
                 I’m Dennise and I’m a Front-End Developer based in Chicago.
               </p>
-              <p className="mx-auto mt-7 max-w-[740px]">
+              <p className="mx-auto mt-7 max-w-[740px] text-pretty short:mt-6 short:max-w-[780px]">
                 I love the moment a design comes to life in a browser, and
-                solving the puzzles it takes to get there. I’ve done that on
+                I really enjoy solving the puzzles it takes to get there. I’ve done that on
                 everything from{" "}
                 <strong>various e-commerce storefronts and platforms to React, Vue and Angular apps</strong>,
                 so I’m comfortable picking up whatever tools a team uses. That
-                includes <strong>AI tools like Claude Code, ChatGPT and GitHub Copilot</strong>, which I use
-                to explore ideas and build faster.
+                includes <strong>AI tools like Claude Code and GitHub Copilot</strong>, which I use
+                to explore ideas and build faster, but I do believe that nothing can ever replace human creativity.
               </p>
-              <p className="mx-auto mt-7 max-w-[740px]">
+              <p className="mx-auto mt-7 max-w-[740px] text-pretty short:mt-6 short:max-w-[780px]">
                 Away from the keyboard, I’m usually hiking with a camera,
                 reading a good book or watching a movie.
               </p>
